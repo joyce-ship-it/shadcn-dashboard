@@ -14,13 +14,14 @@ import {
 } from "./ui/dropdown-menu";
 import { Button } from "./ui/button";
 import { useTheme } from "next-themes";
+import { SidebarTrigger, useSidebar } from "./ui/sidebar";
 
 export default function Navbar() {
   const { setTheme } = useTheme();
   return (
     <nav className="p-4 flex items-center justify-between">
       {/* {left} */}
-      collapseAbleButton
+      <SidebarTrigger />
       {/* {right} */}
       <div className="flex items-center gap-4">
         <Link href={"#"}>Dashboard</Link>
