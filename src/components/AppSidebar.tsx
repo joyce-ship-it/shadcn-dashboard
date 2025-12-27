@@ -10,7 +10,6 @@ import {
   Plus,
   Projector,
   ChevronDown,
-  View,
   ViewIcon,
 } from "lucide-react";
 import React from "react";
