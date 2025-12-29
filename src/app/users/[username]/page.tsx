@@ -1,3 +1,4 @@
+"use client";
 import CardList from "@/components/CardList";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -14,11 +15,20 @@ import {
   HoverCardTrigger,
 } from "@/components/ui/hover-card";
 import { Progress } from "@/components/ui/progress";
-import { Apple, BadgeCheck, Newspaper, Sun } from "lucide-react";
+import { Apple, BadgeCheck, Newspaper, Sun, TrendingUp } from "lucide-react";
 import { Sheet, SheetTrigger } from "@/components/ui/sheet";
 import React from "react";
 import { Button } from "@/components/ui/button";
 import EditUser from "@/components/EditUser";
+
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import {
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+  type ChartConfig,
+} from "@/components/ui/chart";
+import { CartesianGrid, Line, LineChart, XAxis } from "recharts";
 
 export default function UserPage() {
   return (
@@ -154,11 +164,100 @@ export default function UserPage() {
         {/* RIGHT */}
         <div className="w-full xl:w-2/3 space-y-6">
           {/* USER CARD CONTAINER */}
-          <div className="bg-primary-foreground rounded-lg p-4"> user card</div>
+          <div className="bg-primary-foreground rounded-lg p-4">
+            <div className="flex gap-2 items-center">
+              <Avatar className="size-11">
+                <AvatarImage
+                  src="https://github.com/shadcn.png"
+                  alt="John Maine"
+                ></AvatarImage>
+                <AvatarFallback>JM</AvatarFallback>
+              </Avatar>
+              <span className="text-lg font-semibold">John Maine</span>
+            </div>
+            <p className="text-sm text-muted-foreground p-2">
+              Lorem ipsum dolor sit amet consectetur, adipisicing elit. Quod
+              dolorem hic reiciendis, distinctio mollitia ducimus, provident
+              nemo necessitatibus eius impedit voluptates nam iste quis
+              veritatis! Velit, laudantium commodi. Optio, cumque molestias
+              ducimus consectetur consequatur nemo rem alias? Voluptatibus
+              pariatur in ea cupiditate, alias nemo.
+            </p>
+          </div>
           {/* Chart CONTAINER */}
-          <div className="bg-primary-foreground rounded-lg p-4">chart</div>
+          <div className="bg-primary-foreground rounded-lg p-4">
+            <h1>Line Chart</h1>
+            <ChartContainer config={chartConfig}>
+              <LineChart
+                accessibilityLayer
+                data={chartData}
+                margin={{
+                  left: 12,
+                  right: 12,
+                }}
+              >
+                <CartesianGrid vertical={true} />
+                <XAxis
+                  dataKey="month"
+                  tickLine={false}
+                  axisLine={false}
+                  tickMargin={8}
+                  tickFormatter={(value) => value.slice(0, 3)}
+                />
+                <Line
+                  dataKey="desktop"
+                  type="monotone"
+                  stroke="var(--color-desktop)"
+                  strokeWidth={2}
+                  dot={false}
+                />
+                <Line
+                  dataKey="mobile"
+                  type="monotone"
+                  stroke="var(--color-mobile)"
+                  strokeWidth={2}
+                  dot={false}
+                />
+                <ChartTooltip
+                  cursor={false}
+                  content={<ChartTooltipContent />}
+                />
+              </LineChart>
+            </ChartContainer>
+            <div className="text-lg mt-4">
+              <div className="flex items-center gap-2 leading-none font-medium">
+                Trending up by 5.2% this month{" "}
+                <TrendingUp className="h-4 w-4" />
+              </div>
+              <div className="text-muted-foreground flex items-center gap-2 leading-none text-sm mt-2">
+                Showing total visitors for the last 6 months
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   );
 }
+
+// chart data and config
+
+const chartData = [
+  { month: "January", desktop: 186, mobile: 80 },
+  { month: "February", desktop: 305, mobile: 200 },
+  { month: "March", desktop: 237, mobile: 120 },
+  { month: "April", desktop: 73, mobile: 190 },
+  { month: "May", desktop: 209, mobile: 130 },
+  { month: "June", desktop: 214, mobile: 140 },
+];
+
+const chartConfig = {
+  desktop: {
+    label: "Desktop",
+    color: "var(--chart-1)",
+  },
+  mobile: {
+    label: "Mobile",
+    color: "var(--chart-2)",
+  },
+} satisfies ChartConfig;
