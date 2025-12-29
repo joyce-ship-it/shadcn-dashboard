@@ -26,7 +26,7 @@ export default async function RootLayout({
   const defaultOpen = cookieStore.get("sidebar_state")?.value === "true";
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={` ${geistMono.variable} antialiased flex`}>
+      <body className={` ${geistMono.variable} antialiased flex min-h-screen`}>
         <ThemeProvider
           attribute={"class"}
           defaultTheme="system"
